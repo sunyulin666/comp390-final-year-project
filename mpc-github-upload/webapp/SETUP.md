@@ -10,7 +10,7 @@ This demo was tested with Python 3.8.10. Run the following from the repository
 root. Use Git to retrieve the TinySMPC dependency.
 
 ```powershell
-Set-Location .\webapp
+Set-Location .\mpc-github-upload\webapp
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 
