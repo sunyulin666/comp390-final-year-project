@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang='zh'>
+
+<head>
+  <meta charset="utf-8">
+  <meta name='viewport' content='width=device-width, initial-scale=1'>
+  <title>Home</title>
+  <link rel="stylesheet" href="{{url_for('static', filename='css/bootstrap.min.css')}}">
+</head>
+
+<body>
+  <div class="container" id="container">
+    <nav class="navbar navbar-dark bg-dark sticky-top p-2 shadow">
+      <a class="navbar-brand col-md-3 col-lg-2 me-0 px-3" href="/">Company MPC collaborate system</a>
+      <a class="btn btn-outline-secondary me-3" href="/logout">Logout</a>
+    </nav>
+
+    <alert :msg="showInfo.msg" :show="showInfo.show" :type="showInfo.type"></alert>
+
+    <ul class="nav nav-tabs mt-4 mb-3">
+      <li class="nav-item">
+        <button :class="'nav-link ' + (currTab==0?'active':'')" tabindex="-1" @click="changeTab(0)">Activities</button>
+      </li>
+      <li class="nav-item">
+        <button :class="'nav-link ' + (currTab==1?'active':'')" tabindex="-1" @click="changeTab(1)">Create
+          Activity</button>
+      </li>
+      <li class="nav-item">
+        <button :class="'nav-link ' + (currTab==2?'active':'')" tabindex="-1" @click="changeTab(2)">Detail</button>
+      </li>
+    </ul>
+
+    <!-- Activity list -->
+    <div v-if="currTab==0">
+      <table class="table table-striped">
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>State</th>
+          <th>Members</th>
+          <th>Detail</th>
+        </tr>
+        <tr v-for="(act, index) in acts" :key="index">
+          <td>{:act.id:}</td>
+          <td>{:act.name:}</td>
+          <td>{:act.state == 0 ? 'Open' : 'Closed':}</td>
+          <td>{:act.accounts.length:}</td>
+          <td>
+            <button class="btn btn-primary btn-sm" @click="toDetailPage(act)">Detail</button>
+          </td>
+        </tr>
+      </table>
+
+    </div>
+
+    
+    <!-- Create activity-->
+    <div id="start_act" v-if="currTab==1">
+
+      <form action="" id="create_form">
+
+        <div class="row mb-2">
+          <div class="col-4">Activity Type:</div>
+          <div class="col-8">
+            <select name="act_type" id="" class="form-select" v-model="create_act.type">
+              <option :value="index" v-for="(type, index) in types" :key="index">{:type:}</option>
+            </select>
+          </div>
+        </div>
+        <div class="row mb-2">
+          <div class="col-4">Activity Name:</div>
+          <div class="col-8">
+            <input type="text" class="form-control" name="act_name" v-model="create_act.name" required="true">
+          </div>
+        </div>
+        <div class="row mb-2">
+          <div class="col-8 offset-4">
+            <input type="button" class="btn btn-primary" @click="createAct" value="Create Activity"/>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Activity detail  -->
+    <div v-if="currTab==2">
+      <div class="row mb-2">
+        <div class="col-4">Type</div>
+        <div class="col-8">{:types[currentAct.type]:}</div>
+      </div>
+      <div class="row mb-2">
+        <div class="col-4">Name</div>
+        <div class="col-8">{:currentAct.name:}</div>
+      </div>
+      <div class="row mb-2">
+        <div class="col-4">State</div>
+        <div class="col-8">{:currentAct.state == 0 ? 'Open' : 'Closed':}</div>
+      </div>
+      <div class="row mb-2">
+        <div class="col-4">Members</div>
+        <div class="col-8">{: currentAct.accounts.length :}</div>
+      </div>
+      <div v-if="currentAct.state == 1">
+        <div class="row mb-2">
+          <div class="col-4">
+            Result
+          </div>
+          <div class="col-8">
+            {:currentAct.result:}
+          </div>
+        </div>
+      </div>
+      <div v-if="currentAct.state == 0">
+        <div class="row mb-2">
+          <div class="col-4">
+            <input type="number" class="form-control" v-model="currentAct.amount">
+          </div>
+          <div class="col-8">
+            <button class="btn btn-primary" @click="joinAct">Share data use Oblivious Transfer</button>
+          </div>
+        </div>
+        <div class="row mb-2">
+          <div class="col-4"></div>
+          <div class="col-8">
+            <button class="btn btn-primary" @click="finishAct">Compute with Homomorphic Computation</button>
+          </div>
+        </div>
+      </div>
+      <div v-if="currentAct.state == 1">
+        <div class="row mb-2">
+          <div class="col-4"></div>
+          <div class="col-8">
+            <button class="btn btn-primary" @click="reopenAct">Reopen</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <script src="{{url_for('static', filename='lib/axios.0.21.1.min.js')}}"></script>
+  <script src="{{url_for('static', filename='lib/vue-2.6.12.js')}}"></script>
+  <script src="{{url_for('static', filename='js/index.js')}}"></script>
+</body>
+
+</html>

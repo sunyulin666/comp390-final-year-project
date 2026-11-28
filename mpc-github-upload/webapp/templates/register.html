@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang='zh'>
+  <head>
+    <meta charset="utf-8">
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title></title>
+    <link rel="stylesheet" href="{{url_for('static', filename='css/bootstrap.min.css')}}">
+    <style>
+      .login-box{
+        margin:0 auto;
+        margin-top: 150px;
+        width: 500px;
+        background-color: rgb(244, 244, 244);
+        padding: 20px;
+        border-radius: 10px;;
+      }
+    </style>
+  </head>
+  <body>
+  <div class="container pt-2">
+    {% if err_msg  %}
+    <div class="alert alert-danger text-center">
+      {{err_msg}}
+    </div>
+    {% endif %}
+    {% if success_msg  %}
+    <div class="alert alert-success text-center">
+      {{success_msg}}
+    </div>
+    {% endif %}
+
+    <form action="/register" method="post">
+
+      <div class="login-box">
+        <div class="row mb-2">
+          <div class="col-4">Username:</div>
+          <div class="col-8">
+            <input type="text" class="form-control" name="username" required="true">
+          </div>
+        </div>
+        <div class="row mb-3">
+          <div class="col-4">Password:</div>
+          <div class="col-8">
+            <input type="password" class="form-control" name="password" required="true">
+          </div>
+        </div>
+        <div class="row mb-3">
+          <div class="col-4">Confirm password:</div>
+          <div class="col-8">
+            <input type="password" class="form-control" name="confirm_password" required="true">
+          </div>
+        </div>
+        <div class="row mb-3">
+          <div class="col-4">
+            <a href="/login" class="btn btn-secondary">Login</a>
+          </div>
+          <div class="col-8">
+            <button class="btn btn-primary">Register</button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+  </body>
+</html>
